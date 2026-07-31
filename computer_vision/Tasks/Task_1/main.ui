@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>800</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow{
+    background:#f4f6f9;
+}
+
+QFrame#sideFrame{
+    background:white;
+    border-radius:15px;
+    border:1px solid #dcdcdc;
+}
+
+QFrame#imageFrame{
+    background:#eef5ff;
+    border:2px dashed #6c8ebf;
+    border-radius:15px;
+}
+
+QLabel#titleLabel{
+    color:#2c3e50;
+    font-size:22px;
+    font-weight:bold;
+}
+
+QPushButton{
+    background:#4f8ef7;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:8px;
+    font-size:12pt;
+}
+
+QPushButton:hover{
+    background:#3777e6;
+}
+
+QPushButton:pressed{
+    background:#245cc0;
+}
+
+QComboBox{
+    background:white;
+    border:2px solid #4f8ef7;
+    border-radius:8px;
+    padding:5px;
+    font-size:11pt;
+}
+
+QLabel{
+    font-size:11pt;
+    color:#2d3436;
+}
+
+QLabel#shapeValue,
+QLabel#dimensionValue,
+QLabel#pathValue{
+    background:white;
+    border:1px solid #dcdcdc;
+    border-radius:6px;
+    padding:5px;
+}
+
+QLabel#imageLabel{
+    background:transparent;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="titleLabel">
+    <property name="geometry">
+     <rect>
+      <x>320</x>
+      <y>0</y>
+      <width>241</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Computer vision App</string>
+    </property>
+   </widget>
+   <widget class="QFrame" name="sideFrame">
+    <property name="geometry">
+     <rect>
+      <x>10</x>
+      <y>40</y>
+      <width>181</width>
+      <height>441</height>
+     </rect>
+    </property>
+   
+    <widget class="QPushButton" name="uploadBtn">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>20</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Upload Image</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="cannyBtn">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>70</y>
+       <width>161</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Canny</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="predictBtn">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>120</y>
+       <width>161</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Predict</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="modelCombo">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>160</y>
+       <width>111</width>
+       <height>91</height>
+      </rect>
+     </property>
+     <item>
+      <property name="text">
+       <string>VGG19
+</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>InceptionV3
+</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>
+AlexNet
+</string>
+      </property>
+     </item>
+     <item>
+      <property name="text">
+       <string>
+ResNet50</string>
+      </property>
+     </item>
+    </widget>
+    <widget class="QLabel" name="label_2">
+     <property name="geometry">
+      <rect>
+       <x>40</x>
+       <y>310</y>
+       <width>111</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Image-Shape</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_3">
+     <property name="geometry">
+      <rect>
+       <x>50</x>
+       <y>380</y>
+       <width>71</width>
+       <height>16</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Dimension</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="infoBtn">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>260</y>
+       <width>121</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Image-Info</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="shapeText">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>340</y>
+       <width>161</width>
+       <height>31</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QLabel" name="dimensionText">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>410</y>
+       <width>131</width>
+       <height>21</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QFrame" name="imageFrame">
+    <property name="geometry">
+     <rect>
+      <x>209</x>
+      <y>49</y>
+      <width>541</width>
+      <height>431</height>
+     </rect>
+    </property>
+   
+    <widget class="QGraphicsView" name="imageView">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>10</y>
+       <width>521</width>
+       <height>401</height>
+      </rect>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QLabel" name="label">
+    <property name="geometry">
+     <rect>
+      <x>50</x>
+      <y>500</y>
+      <width>101</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string>Path</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="pathText">
+    <property name="geometry">
+     <rect>
+      <x>200</x>
+      <y>490</y>
+      <width>551</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>800</width>
+     <height>33</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
